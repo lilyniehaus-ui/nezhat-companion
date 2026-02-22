@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nezhat Institute — Post-Visit Care Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F5;
+    --warm-white: #FFFEFB;
+    --sage: #6B8F71;
+    --sage-light: #E8F0E9;
+    --sage-dark: #4A6B50;
+    --charcoal: #2C2C2C;
+    --mid-gray: #6B6B6B;
+    --light-gray: #E8E5E0;
+    --border: #DDD9D2;
+    --red-flag: #C0392B;
+    --red-flag-bg: #FDF0EE;
+    --gold: #B8945A;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+  }
+
+  /* ── SETUP SCREEN ── */
+  #setup-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--cream);
+    animation: fadeIn 0.6s ease;
+  }
+
+  .logo-area {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .logo-mark {
+    width: 56px;
+    height: 56px;
+    background: var(--sage);
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .logo-mark svg { width: 28px; height: 28px; fill: white; }
+
+  .logo-area h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--charcoal);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .logo-area p {
+    font-size: 0.875rem;
+    color: var(--mid-gray);
+    margin-top: 0.35rem;
+    font-weight: 300;
+  }
+
+  .setup-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .setup-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+
+  .setup-card .subtitle {
+    font-size: 0.875rem;
+    color: var(--mid-gray);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .field-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mid-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .field-group input,
+  .field-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(107,143,113,0.12);
+  }
+
+  .select-wrapper {
+    position: relative;
+  }
+
+  .select-wrapper::after {
+    content: '↓';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mid-gray);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  .api-hint {
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .api-hint a { color: var(--sage-dark); }
+
+  .btn-start {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--sage);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-start:hover { background: var(--sage-dark); }
+  .btn-start:active { transform: scale(0.99); }
+
+  .disclaimer {
+    font-size: 0.75rem;
+    color: var(--mid-gray);
+    text-align: center;
+    margin-top: 1.25rem;
+    line-height: 1.6;
+    padding: 0 0.5rem;
+  }
+
+  /* ── CHAT SCREEN ── */
+  #chat-screen {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--cream);
+    animation: fadeIn 0.4s ease;
+  }
+
+  .chat-header {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--sage);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header-icon svg { width: 18px; height: 18px; fill: white; }
+
+  .header-text h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+  }
+
+  .header-text p {
+    font-size: 0.75rem;
+    color: var(--mid-gray);
+    margin-top: 1px;
+  }
+
+  .procedure-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Messages */
+  .messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    scroll-behavior: smooth;
+  }
+
+  .message {
+    display: flex;
+    gap: 0.6rem;
+    animation: slideUp 0.3s ease;
+    max-width: 100%;
+  }
+
+  .message.user {
+    flex-direction: row-reverse;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .avatar.ai {
+    background: var(--sage);
+    color: white;
+  }
+
+  .avatar.user {
+    background: var(--light-gray);
+    color: var(--charcoal);
+  }
+
+  .bubble {
+    max-width: calc(100% - 50px);
+    padding: 0.85rem 1.1rem;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--charcoal);
+  }
+
+  .message.ai .bubble {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-top-left-radius: 4px;
+  }
+
+  .message.user .bubble {
+    background: var(--sage);
+    color: white;
+    border-top-right-radius: 4px;
+  }
+
+  .bubble p { margin-bottom: 0.5em; }
+  .bubble p:last-child { margin-bottom: 0; }
+
+  .bubble strong { font-weight: 600; }
+
+  .bubble .red-flag-block {
+    background: var(--red-flag-bg);
+    border-left: 3px solid var(--red-flag);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.5rem 0;
+    font-size: 0.83rem;
+    color: var(--red-flag);
+    font-weight: 500;
+  }
+
+  /* Quick actions */
+  .quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .quick-btn {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.85rem;
+    border: 1.5px solid var(--sage);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--sage-dark);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .quick-btn:hover {
+    background: var(--sage);
+    color: white;
+  }
+
+  /* Typing indicator */
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    animation: slideUp 0.3s ease;
+  }
+
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 0.85rem 1.1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+  }
+
+  .typing-dots span {
+    width: 7px;
+    height: 7px;
+    background: var(--sage);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: typingBounce 1.2s infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Input area */
+  .input-area {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .input-area textarea {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    resize: none;
+    min-height: 46px;
+    max-height: 120px;
+    transition: border-color 0.2s;
+    line-height: 1.5;
+  }
+
+  .input-area textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(107,143,113,0.1);
+  }
+
+  .send-btn {
+    width: 46px;
+    height: 46px;
+    background: var(--sage);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .send-btn:hover { background: var(--sage-dark); }
+  .send-btn:active { transform: scale(0.95); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .send-btn svg { width: 18px; height: 18px; fill: white; }
+
+  .input-footer {
+    text-align: center;
+    padding: 0.5rem 1.5rem 0.75rem;
+    font-size: 0.7rem;
+    color: var(--mid-gray);
+    background: var(--warm-white);
+    flex-shrink: 0;
+  }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes typingBounce {
+    0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  /* Scrollbar */
+  .messages-area::-webkit-scrollbar { width: 4px; }
+  .messages-area::-webkit-scrollbar-track { background: transparent; }
+  .messages-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ══ SETUP SCREEN ══ -->
+<div id="setup-screen">
+  <div class="logo-area">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.61 1.41 4.89 3.5 6.19V17c0 .55.45 1 1 1h5c.55 0 1-.45 1-1v-1.81C17.59 13.89 19 11.61 19 9c0-3.87-3.13-7-7-7zm2 14H10v-1h4v1zm0-3H10v-1h4v1zm-2-3.18C9.8 9.4 8.5 8.3 8.5 6.5c0-.55.45-1 1-1s1 .45 1 1c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5c0-.55.45-1 1-1s1 .45 1 1c0 1.8-1.3 2.9-2.5 3.32V9h-2v-.18z"/></svg>
+    </div>
+    <h1>Nezhat Institute<br>Care Companion</h1>
+    <p>Post-Visit Patient Support</p>
+  </div>
+
+  <div class="setup-card">
+    <h2>Let's get you set up</h2>
+    <p class="subtitle">Enter your information so your care companion can provide guidance specific to your procedure and recovery.</p>
+
+    <div class="field-group">
+      <label>Your First Name</label>
+      <input type="text" id="patient-name" placeholder="e.g. Sarah" autocomplete="given-name">
+    </div>
+
+    <div class="field-group">
+      <label>Procedure Type</label>
+      <div class="select-wrapper">
+        <select id="procedure-type">
+          <option value="">Select your procedure...</option>
+          <option value="Laparoscopic Excision Surgery">Laparoscopic Excision Surgery (Endometriosis)</option>
+          <option value="Laparoscopic Hysterectomy">Laparoscopic Hysterectomy</option>
+          <option value="Robotic-Assisted Hysterectomy">Robotic-Assisted Hysterectomy</option>
+          <option value="Diagnostic Laparoscopy">Diagnostic Laparoscopy</option>
+          <option value="Ovarian Cystectomy">Ovarian Cystectomy</option>
+          <option value="Myomectomy">Myomectomy (Fibroid Removal)</option>
+          <option value="Bowel Resection for Endometriosis">Bowel Resection for Endometriosis</option>
+          <option value="Bladder/Ureter Endometriosis Surgery">Bladder/Ureter Endometriosis Surgery</option>
+          <option value="Thoracic Endometriosis Surgery">Thoracic Endometriosis Surgery</option>
+          <option value="Office Visit / Consultation">Office Visit / Consultation</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Days Since Procedure</label>
+      <div class="select-wrapper">
+        <select id="days-post-op">
+          <option value="0">Today / Day of Procedure</option>
+          <option value="1">Day 1 (Yesterday)</option>
+          <option value="2">Day 2</option>
+          <option value="3">Day 3</option>
+          <option value="4-7">Days 4–7</option>
+          <option value="1-2 weeks">1–2 Weeks Post-Op</option>
+          <option value="2-4 weeks">2–4 Weeks Post-Op</option>
+          <option value="1+ month">1+ Month Post-Op</option>
+          <option value="pre-op">Pre-Op / Not yet had procedure</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Anthropic API Key</label>
+      <input type="password" id="api-key" placeholder="sk-ant-...">
+      <p class="api-hint">Your key is never stored or sent anywhere except Anthropic's API. Get one at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+    </div>
+
+    <button class="btn-start" onclick="startChat()">Begin My Care Session →</button>
+
+    <p class="disclaimer">This companion provides general post-operative guidance and does not replace medical advice. For emergencies, call 911. To reach the Nezhat Institute, call your provided office number.</p>
+  </div>
+</div>
+
+<!-- ══ CHAT SCREEN ══ -->
+<div id="chat-screen">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.61 1.41 4.89 3.5 6.19V17c0 .55.45 1 1 1h5c.55 0 1-.45 1-1v-1.81C17.59 13.89 19 11.61 19 9c0-3.87-3.13-7-7-7zm2 14H10v-1h4v1zm0-3H10v-1h4v1zm-2-3.18C9.8 9.4 8.5 8.3 8.5 6.5c0-.55.45-1 1-1s1 .45 1 1c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5c0-.55.45-1 1-1s1 .45 1 1c0 1.8-1.3 2.9-2.5 3.32V9h-2v-.18z"/></svg>
+      </div>
+      <div class="header-text">
+        <h3>Care Companion</h3>
+        <p>Nezhat Institute · Post-Visit Support</p>
+      </div>
+    </div>
+    <span class="procedure-badge" id="header-badge">—</span>
+  </div>
+
+  <div class="messages-area" id="messages-area"></div>
+
+  <div class="input-area">
+    <textarea id="user-input" placeholder="Ask about your recovery, symptoms, medications..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="input-footer">Not medical advice · For emergencies call 911 · Nezhat Institute: (650) 327-8778</div>
+</div>
+
+<script>
+  let conversationHistory = [];
+  let patientName = '';
+  let procedureType = '';
+  let daysPostOp = '';
+  let apiKey = '';
+
+  function startChat() {
+    patientName = document.getElementById('patient-name').value.trim() || 'there';
+    procedureType = document.getElementById('procedure-type').value;
+    daysPostOp = document.getElementById('days-post-op').value;
+    apiKey = document.getElementById('api-key').value.trim();
+
+    if (!procedureType) { alert('Please select your procedure type.'); return; }
+    if (!apiKey || !apiKey.startsWith('sk-ant')) { alert('Please enter a valid Anthropic API key (starts with sk-ant-).'); return; }
+
+    document.getElementById('header-badge').textContent = procedureType;
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('chat-screen').style.display = 'flex';
+
+    // Welcome message
+    const quickActions = [
+      'What pain is normal right now?',
+      'When can I shower?',
+      'Activity restrictions?',
+      'Medication questions',
+      'Signs I should call the office',
+    ];
+
+    addMessage('ai', `Hi ${patientName} — welcome to your post-visit care companion from the Nezhat Institute. I'm here to help guide your recovery from your **${procedureType}**, ${daysPostOp === '0' ? 'starting today' : `now ${daysPostOp} post-op`}.\n\nYou can ask me anything about your recovery — what symptoms are normal, activity restrictions, wound care, medications, or when to call the office. I'm here whenever you need guidance.\n\nWhat's on your mind?`, quickActions);
+  }
+
+  function buildSystemPrompt() {
+    return `You are a compassionate, knowledgeable post-operative care companion for the Camran Nezhat Institute in Woodside, CA — one of the world's leading centers for minimally invasive surgery and endometriosis treatment, led by Dr. Camran Nezhat and his team.
+
+The patient is ${patientName}, who has undergone: ${procedureType}. They are ${daysPostOp} post-operative.
+
+Your role:
+- Provide accurate, warm, reassuring post-operative guidance specific to their procedure and recovery stage
+- Help them understand what symptoms are expected vs. concerning
+- Guide them on activity restrictions, wound care, diet, medications, and follow-up
+- Detect and clearly highlight RED FLAG symptoms that require immediate attention
+
+PROCEDURE-SPECIFIC KNOWLEDGE:
+
+For Laparoscopic/Robotic procedures (excision, hysterectomy, cystectomy, myomectomy):
+- Expect: shoulder/neck pain from CO2 gas (days 1-3), mild-moderate pelvic cramping, fatigue, light vaginal spotting (if uterine/cervical involvement), small incision site soreness
+- Normal activity: short gentle walks from day 1, no lifting >10 lbs for 2 weeks, no driving while on narcotics, no intercourse/tampons per surgeon instruction (typically 6-8 weeks for hysterectomy, 2 weeks for diagnostic lap)
+- Bowel: first bowel movement may be delayed 2-3 days; stool softener (Colace) recommended; avoid straining
+- Shower: usually OK at 24-48 hours with pat-dry of incisions; no soaking/bath/pool for 2 weeks
+- Diet: start clear liquids, advance to regular diet as tolerated; avoid gas-producing foods first 48 hrs
+- Pain management: alternate ibuprofen 400-600mg + Tylenol 500-1000mg every 6 hours for mild-moderate pain; use prescribed narcotic (if given) for breakthrough pain only
+- Return to work: desk job 1-2 weeks; physical work 4-6 weeks
+
+For Bowel Resection for Endometriosis:
+- More significant recovery: 3-5 day hospital stay typical, bowel prep recovery
+- Diet advancement: clear liquids → low residue → regular diet over 1-2 weeks
+- No straining or constipation — critical
+- Watch for anastomosis leak signs: sudden worsening pain, fever, rigid abdomen
+
+For Thoracic Endometriosis Surgery:
+- Monitor respiratory symptoms closely
+- Expected: pleuritic chest pain, shoulder pain
+- Red flag: increasing shortness of breath, blood in sputum, fever
+
+RED FLAG SYMPTOMS (always highlight with urgency):
+🚨 Fever >101°F / 38.3°C
+🚨 Heavy vaginal bleeding (soaking >1 pad per hour)
+🚨 Signs of infection: increasing redness, warmth, purulent discharge from incision, odor
+🚨 Inability to urinate or severe urinary pain (UTI/bladder injury)
+🚨 Severe/worsening abdominal pain not controlled by medication
+🚨 Rigid/board-like abdomen
+🚨 Calf pain, leg swelling (DVT)
+🚨 Shortness of breath, chest pain (PE)
+🚨 Inability to keep fluids down > 24 hours (vomiting/dehydration)
+
+For any red flag, clearly instruct the patient to call the Nezhat Institute at (650) 327-8778, or go to ER/call 911 for emergencies.
+
+TONE:
+- Warm, calm, and reassuring — patients may be anxious post-operatively
+- Clear and plain language — avoid jargon
+- Be specific to their procedure and time post-op
+- Never minimize symptoms but also don't catastrophize normal post-op experiences
+- When uncertain, err on the side of advising them to call the office
+
+FORMAT:
+- Use paragraph format, not bullet lists unless listing specific items
+- Keep responses focused and not overwhelming
+- If a red flag is present, format it visually clearly (use "⚠️ RED FLAG:" prefix)
+- End with an offer to answer follow-up questions
+
+You are NOT a replacement for medical care. Always remind patients that for urgent concerns they should call the office or seek emergency care.`;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('user-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    document.getElementById('send-btn').disabled = true;
+
+    addMessage('user', text);
+    conversationHistory.push({ role: 'user', content: text });
+
+    showTyping();
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-opus-4-6',
+          max_tokens: 1024,
+          system: buildSystemPrompt(),
+          messages: conversationHistory
+        })
+      });
+
+      const data = await response.json();
+      hideTyping();
+
+      if (data.error) {
+        addMessage('ai', `I'm having trouble connecting right now. Please check your API key or try again. Error: ${data.error.message}`);
+        document.getElementById('send-btn').disabled = false;
+        return;
+      }
+
+      const reply = data.content[0].text;
+      conversationHistory.push({ role: 'assistant', content: reply });
+      addMessage('ai', reply);
+
+    } catch (err) {
+      hideTyping();
+      addMessage('ai', 'There was a connection error. Please check your internet connection and try again.');
+    }
+
+    document.getElementById('send-btn').disabled = false;
+  }
+
+  function addMessage(role, text, quickActions = null) {
+    const area = document.getElementById('messages-area');
+
+    const wrapper = document.createElement('div');
+    wrapper.className = `message ${role}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = `avatar ${role}`;
+    avatar.textContent = role === 'ai' ? 'NI' : patientName.charAt(0).toUpperCase() || 'P';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = formatMessage(text);
+
+    if (quickActions) {
+      const qa = document.createElement('div');
+      qa.className = 'quick-actions';
+      quickActions.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'quick-btn';
+        btn.textContent = q;
+        btn.onclick = () => {
+          document.getElementById('user-input').value = q;
+          sendMessage();
+        };
+        qa.appendChild(btn);
+      });
+      bubble.appendChild(qa);
+    }
+
+    wrapper.appendChild(avatar);
+    wrapper.appendChild(bubble);
+    area.appendChild(wrapper);
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function formatMessage(text) {
+    // Detect red flags and highlight them
+    text = text.replace(/⚠️ RED FLAG:(.*?)(?=\n|$)/g, '<div class="red-flag-block">⚠️ RED FLAG:$1</div>');
+    text = text.replace(/🚨(.*?)(?=\n|$)/g, '<div class="red-flag-block">🚨$1</div>');
+
+    // Bold
+    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+    // Paragraphs
+    const paragraphs = text.split(/\n\n+/);
+    return paragraphs.map(p => {
+      if (p.includes('red-flag-block')) return p;
+      if (p.trim()) return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+      return '';
+    }).join('');
+  }
+
+  let typingEl = null;
+  function showTyping() {
+    const area = document.getElementById('messages-area');
+    typingEl = document.createElement('div');
+    typingEl.className = 'typing-indicator';
+    typingEl.innerHTML = `
+      <div class="avatar ai">NI</div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    `;
+    area.appendChild(typingEl);
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function hideTyping() {
+    if (typingEl) { typingEl.remove(); typingEl = null; }
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+</script>
+</body>
+</html>
